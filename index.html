@@ -16,12 +16,22 @@
 
       <!--Section of links-->
 
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a>
         <a href="#products">Products</a>
         <a href="#about">About</a>
-        <a href="#conctact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        ☰
+      </button>
 
       <!--actiones de la barra de navegacion-->
       <div class="nav-actions">
@@ -107,5 +117,26 @@
         <p>&copy; 2026 BeautyBrand. All rights reserved.</p>
       </div>
     </footer>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = navLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+          menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+          });
+        });
+      }
+    </script>
   </body>
 </html>

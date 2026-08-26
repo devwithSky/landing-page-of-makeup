@@ -69,6 +69,21 @@ body {
 .nav-links a:hover {
   color: var(--primary-color);
 }
+/*MENU HAMBURGUESA PARA MOVIL*/
+.menu-toggle {
+  display: none;
+  border: none;
+  background: var(--primary-color);
+  color: var(--white);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(255, 133, 161, 0.25);
+}
 
 /* BOTONES */
 .btn-primary,
@@ -138,6 +153,45 @@ body {
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .logo {
+    width: auto;
+    justify-content: center;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    padding-top: 0.5rem;
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .btn-primary {
+    width: auto;
+  }
+
   .hero {
     flex-direction: column;
     min-height: 0;
@@ -152,16 +206,31 @@ body {
 
   .hero-content {
     order: 1;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.2rem, 7vw, 3.2rem);
+  }
+
+  .hero-content p {
+    font-size: 1rem;
   }
 
   .hero-grid {
     order: 2;
   }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
-
-
-
-
 
 /* SECCIÓN DE PRODUCTOS */
 .products {
@@ -239,8 +308,6 @@ body {
 .btn-card:hover {
   background-color: var(--primary-color);
 }
-
-
 
 /* FOOTER */
 .footer {
